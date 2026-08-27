@@ -1,0 +1,21 @@
+name: Build PSP Game
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build project
+        run: |
+          make
+
+      - name: Upload EBOOT
+        uses: actions/upload-artifact@v3
+        with:
+          name: PSP-EBOOT
+          path: "**/EBOOT.PBP"
